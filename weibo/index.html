@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff8200">
+  <meta name="description" content="贺经理的微博。营口，随手记下来。">
+  <title>微博</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%23ff8200'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='18' fill='white' font-family='sans-serif' font-weight='700'%3E微%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" data-nav="home">
+        <span class="brand-mark" aria-hidden="true">微</span>
+        <span class="brand-name">微博</span>
+      </a>
+      <form class="search" id="search-form" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="search-input" type="search" placeholder="搜索微博、人名" maxlength="40" autocomplete="off" enterkeyhint="search">
+      </form>
+      <nav class="topnav" aria-label="主导航">
+        <button type="button" data-nav="home">首页</button>
+        <button type="button" data-nav="hot">热门</button>
+        <button type="button" data-nav="messages">消息<span class="badge msg-badge" hidden>0</span></button>
+        <button type="button" data-nav="me">我的</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="col-left" id="col-left"></aside>
+    <section class="col-main" id="col-main"></section>
+    <aside class="col-right" id="col-right"></aside>
+  </main>
+
+  <nav class="tabbar" aria-label="底部导航">
+    <button type="button" data-nav="home">首页</button>
+    <button type="button" data-nav="hot">热门</button>
+    <button type="button" data-nav="messages">消息<span class="badge msg-badge" hidden>0</span></button>
+    <button type="button" data-nav="me">我的</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭">×</button>
+    <img alt="">
+  </div>
+  <script src="js/main.js?v=1"></script>
+</body>
+</html>

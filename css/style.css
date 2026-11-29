@@ -194,7 +194,9 @@ ul { list-style: none; }
 .nav {
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .nav a {
