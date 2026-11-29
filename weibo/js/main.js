@@ -23,8 +23,8 @@ var toastTimer = 0;
 function defaultState() {
   return {
     me: {
-      name: "贺经理",
-      handle: "he_bayuquan",
+      name: "tiger",
+      handle: "tiger",
       bio: "营口。爱拍照，随手记下来。",
       loc: "辽宁 · 营口鲅鱼圈"
     },
@@ -168,6 +168,12 @@ function load() {
     data.feedTab = data.feedTab === "follow" ? "follow" : "all";
     data.follows = Array.isArray(data.follows) ? data.follows : [];
     data.messages = Array.isArray(data.messages) ? data.messages : [];
+    var renamed = false;
+    if (data.me.name === "贺经理") { data.me.name = "tiger"; renamed = true; }
+    if (data.me.handle === "he_bayuquan") { data.me.handle = "tiger"; renamed = true; }
+    if (renamed) {
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (err) {}
+    }
     return data;
   } catch (err) {
     return defaultState();
@@ -199,13 +205,13 @@ function safeImg(src) {
 
 function authorView(id) {
   if (id === "me") {
-    var name = (state.me && state.me.name) || "贺经理";
+    var name = (state.me && state.me.name) || "tiger";
     return {
       name: name,
-      handle: (state.me && state.me.handle) || "he_bayuquan",
+      handle: (state.me && state.me.handle) || "tiger",
       bio: (state.me && state.me.bio) || "",
       loc: (state.me && state.me.loc) || "",
-      letter: name.slice(0, 1) || "贺",
+      letter: (name.slice(0, 1) || "t").toUpperCase(),
       tone: "a"
     };
   }
@@ -735,7 +741,7 @@ document.body.addEventListener("submit", function (e) {
   }
   if (e.target.id === "profile-form") {
     e.preventDefault();
-    var name = document.getElementById("edit-name").value.trim() || "贺经理";
+    var name = document.getElementById("edit-name").value.trim() || "tiger";
     state.me.name = name.slice(0, 12);
     state.me.loc = document.getElementById("edit-loc").value.trim().slice(0, 20);
     state.me.bio = document.getElementById("edit-bio").value.trim().slice(0, 60);
